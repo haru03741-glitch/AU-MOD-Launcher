@@ -12,7 +12,7 @@
         <ApplicationManifest>app.manifest</ApplicationManifest>
         <ApplicationIcon>app.ico</ApplicationIcon>
         <Product>AU MOD Launcher</Product>
-        <Version>1.4.0</Version>
+        <Version>1.4.1</Version>
         <Copyright>GPL-3.0</Copyright>
         <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     </PropertyGroup>

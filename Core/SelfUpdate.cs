@@ -24,6 +24,7 @@ public static class SelfUpdate
         public string Url;      // GitHub の物
         public long Size;
         public string From;
+        public string Notes;    // GitHub のリリースに書いた「この版の中身」
     }
 
     public static Version Current => typeof(SelfUpdate).Assembly.GetName().Version;
@@ -71,8 +72,9 @@ public static class SelfUpdate
                 var asset = r.Assets.FirstOrDefault(a => a.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) && a.Name.IndexOf("AUModLauncher", StringComparison.OrdinalIgnoreCase) >= 0);
                 if (v == null || asset == null) continue;
                 v = Norm(v);
+                if (best != null && v == best.Version && best.Notes == null) best.Notes = r.Notes; // 手元にある版の説明
                 if (v > cur && (best == null || v > best.Version))
-                    best = new Found { Version = v, Url = asset.Url, Size = asset.Size, From = "GitHub" };
+                    best = new Found { Version = v, Url = asset.Url, Size = asset.Size, From = "GitHub", Notes = r.Notes };
             }
         }
         catch { } // GitHub に無い・つながらない時は、手元の物だけ見る

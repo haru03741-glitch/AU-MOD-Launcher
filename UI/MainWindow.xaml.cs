@@ -50,8 +50,8 @@ public partial class MainWindow : Window
 
     private bool _selfUpdating;
 
-    // auto: 見つかったらすぐ入れ替える (MOD を入れている最中なら後回し)
-    private async Task CheckSelf(bool auto)
+    // ask: 新しい版が見つかったら「アップデートしますか？」と聞く
+    private async Task CheckSelf(bool ask)
     {
         SelfUpdate.Found f;
         try { f = await SelfUpdate.Check(); }
@@ -61,10 +61,34 @@ public partial class MainWindow : Window
             SelfUpdateInfo.Text = $"今の版: v{SelfSetup.Version}  ·  最新です ({DateTime.Now:HH:mm} に確かめました)";
             return;
         }
-        SelfUpdateInfo.Text = $"今の版: v{SelfSetup.Version}  ·  新しい版 v{f.Version.ToString(3)} があります ({f.From})";
-        if (!auto) return;
-        if (_busy) { SetStatus($"ランチャーの新しい版 v{f.Version.ToString(3)} があります。設定の「今すぐ確かめる」で入れ替えられます"); return; }
-        await ApplySelf(f);
+        SelfUpdateInfo.Text = $"今の版: v{SelfSetup.Version}  ·  新しい版 v{f.Version.ToString(3)} があります";
+        if (!ask) return;
+        // MOD を入れている最中なら、終わるまで待ってから聞く
+        while (_busy) await Task.Delay(1000);
+        await AskSelf(f);
+    }
+
+    private async Task AskSelf(SelfUpdate.Found f)
+    {
+        if (_selfUpdating) return;
+        string msg = $"ランチャーの新しい版 v{f.Version.ToString(3)} が出ています (今は v{SelfSetup.Version})。\nアップデートしますか？\n\n入れた MOD と設定はそのままです。すぐに開き直します。";
+        string notes = SelfNotes(f.Notes);
+        if (notes != null) msg += "\n\n── この版の中身 ──\n" + notes;
+        if (Dialogs.Confirm(this, "アップデート", msg, "アップデートする", "あとで"))
+            await ApplySelf(f);
+        else
+            SetStatus($"ランチャーの新しい版 v{f.Version.ToString(3)} があります。設定の「今すぐ確かめる」からいつでも入れられます");
+    }
+
+    // リリースの説明から「この版の中身」の所だけ取り出す (無ければ全体を短くして)
+    private static string SelfNotes(string notes)
+    {
+        if (string.IsNullOrWhiteSpace(notes)) return null;
+        var lines = notes.Replace("\r", "").Split('\n').Select(l => l.TrimEnd()).ToList();
+        int at = lines.FindIndex(l => l.StartsWith("#") && l.Contains("中身"));
+        var pick = (at >= 0 ? lines.Skip(at + 1).TakeWhile(l => !l.StartsWith("#")) : lines.Where(l => !l.StartsWith("#")))
+            .Where(l => l.Length > 0).Take(12).Select(l => l.StartsWith("- ") ? "・" + l.Substring(2) : l).ToList();
+        return pick.Count == 0 ? null : string.Join("\n", pick);
     }
 
     private async Task ApplySelf(SelfUpdate.Found f)
@@ -101,9 +125,8 @@ public partial class MainWindow : Window
         catch { }
         BtnSelfUpdate.IsEnabled = true;
         if (f == null) { SelfUpdateInfo.Text = $"今の版: v{SelfSetup.Version}  ·  最新です"; return; }
-        if (Dialogs.Confirm(this, "ランチャーの更新", $"新しい版 v{f.Version.ToString(3)} があります ({f.From})。\n入れ替えて開き直しますか？ (入れた MOD と設定はそのままです)"))
-            await ApplySelf(f);
-        else SelfUpdateInfo.Text = $"今の版: v{SelfSetup.Version}  ·  新しい版 v{f.Version.ToString(3)} があります";
+        SelfUpdateInfo.Text = $"今の版: v{SelfSetup.Version}  ·  新しい版 v{f.Version.ToString(3)} があります";
+        await AskSelf(f);
     }
 
     // ---- ゲームと MOD の一覧 ----

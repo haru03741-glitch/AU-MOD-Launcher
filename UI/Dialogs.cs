@@ -62,12 +62,12 @@ public static class Dialogs
         w.ShowDialog();
     }
 
-    public static bool Confirm(Window owner, string title, string message)
+    public static bool Confirm(Window owner, string title, string message, string yes = "はい", string no = "やめる")
     {
         var (w, _, buttons) = Make(owner, title, message);
         bool ok = false;
-        buttons.Children.Add(Btn("やめる", false, (_, _) => w.Close()));
-        buttons.Children.Add(Btn("はい", true, (_, _) => { ok = true; w.Close(); }));
+        buttons.Children.Add(Btn(no, false, (_, _) => w.Close()));
+        buttons.Children.Add(Btn(yes, true, (_, _) => { ok = true; w.Close(); }));
         w.ShowDialog();
         return ok;
     }

@@ -383,8 +383,8 @@
                 <Border Style="{StaticResource CardBox}" Margin="0,0,0,12">
                     <StackPanel>
                         <TextBlock Text="ランチャーの更新" Style="{StaticResource H2}" />
-                        <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,8" LineHeight="19" Text="新しい版のランチャーが出ていれば、開いた時に自動で入れ替えて開き直します。入れ直す (セットアップを動かす) 必要はありません。新しい版は GitHub のリリースと、ダウンロードフォルダの AUModLauncherSetup.exe から探します。" />
-                        <CheckBox x:Name="SetSelfAuto" Style="{StaticResource Switch}" Content="開いた時に、ランチャーを自動で最新にする" Click="Setting_Changed" Margin="0,0,0,8" />
+                        <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,8" LineHeight="19" Text="GitHub に新しい版が出ていれば、開いた時に「アップデートしますか？」と聞きます。「はい」を押すとその場で入れ替えて開き直すので、入れ直す (セットアップを動かす) 必要はありません。" />
+                        <CheckBox x:Name="SetSelfAuto" Style="{StaticResource Switch}" Content="開いた時に、新しい版が出ていないか確かめる" Click="Setting_Changed" Margin="0,0,0,8" />
                         <TextBlock x:Name="SelfUpdateInfo" Margin="0,0,0,10" />
                         <Button x:Name="BtnSelfUpdate" Click="SelfUpdate_Click" HorizontalAlignment="Left" Margin="0,0,0,22">今すぐ確かめる</Button>
                         <TextBlock Text="この PC への入れ方" Style="{StaticResource H2}" />
