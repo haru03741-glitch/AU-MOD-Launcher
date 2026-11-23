@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <!-- AU MOD Launcher: 縺・ｍ繧薙↑ Among Us 縺ｮ MOD 繧貞・繧後ｋ繝ｻ螟悶☆繝ｻ蛻・ｊ譖ｿ縺医※驕翫・ (1 縺､縺ｮ .exe)縲・         .NET Framework 4.8 縺ｮ WPF 縺ｪ縺ｮ縺ｧ縲仝indows 10/11 縺ｪ繧我ｽ輔ｂ雜ｳ縺輔★縺ｫ蜍輔￥縲・         菴懊ｊ譁ｹ: dotnet build MrpLauncher/MrpLauncher.csproj -c Release
+         竊・MrpLauncher/bin/Release/MrpLauncher.exe -->
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net48</TargetFramework>
+        <UseWPF>true</UseWPF>
+        <LangVersion>latest</LangVersion>
+        <Nullable>disable</Nullable>
+        <AssemblyName>AUModLauncher</AssemblyName>
+        <RootNamespace>MrpLauncher</RootNamespace>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+        <ApplicationIcon>app.ico</ApplicationIcon>
+        <Product>AU MOD Launcher</Product>
+        <Version>1.4.0</Version>
+        <Copyright>GPL-3.0</Copyright>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+        <Reference Include="System.IO.Compression" />
+        <Reference Include="System.IO.Compression.FileSystem" />
+        <Reference Include="System.Net.Http" />
+        <Reference Include="System.Web" />
+        <Reference Include="System.Web.Extensions" />
+        <Reference Include="Microsoft.CSharp" />
+        <Reference Include="System.Windows.Forms" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Resource Include="app.png" />
+    </ItemGroup>
+
+    <!-- 驟阪ｋ迚ｩ: 蜷後§ exe 繧・AUModLauncherSetup.exe 縺ｮ蜷榊燕縺ｧ dist 縺ｫ鄂ｮ縺・(蜷榊燕繧定ｦ九※縲√％縺ｮ PC 縺ｸ蜈･繧後ｋ蜍輔″縺ｫ縺ｪ繧・ -->
+    <Target Name="MrpSetupCopy" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+        <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(MSBuildThisFileDirectory)dist\AUModLauncherSetup.exe" />
+        <Message Importance="high" Text="繧ｻ繝・ヨ繧｢繝・・: $(MSBuildThisFileDirectory)dist\AUModLauncherSetup.exe" />
+    </Target>
+</Project>

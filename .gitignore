@@ -1,0 +1,8 @@
+bin/
+obj/
+dist/
+*.user
+.vs/
+# 使っていない古い画像
+mrp.ico
+mrp.png

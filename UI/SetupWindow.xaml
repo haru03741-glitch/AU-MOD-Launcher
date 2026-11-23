@@ -1,0 +1,83 @@
+<Window x:Class="MrpLauncher.UI.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AU MOD Launcher セットアップ" Width="600" Height="460"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource Bg}" WindowStyle="None" ResizeMode="NoResize"
+        Foreground="{StaticResource Text}" FontFamily="{StaticResource UiFont}"
+        Icon="/app.png" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Border BorderBrush="{StaticResource Line}" BorderThickness="1">
+        <Grid>
+            <!-- 上の帯 -->
+            <Border Height="118" VerticalAlignment="Top" Background="{StaticResource Side}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" />
+
+            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal">
+                <Button x:Name="BtnClose" Style="{StaticResource CaptionClose}" Click="Close_Click"><TextBlock Text="&#xE8BB;" FontFamily="{StaticResource IconFont}" FontSize="10" /></Button>
+            </StackPanel>
+
+            <StackPanel Margin="32,32,36,0" VerticalAlignment="Top">
+                <StackPanel Orientation="Horizontal">
+                    <Border Width="52" Height="52" CornerRadius="3" Background="{StaticResource Accent}">
+                        <TextBlock Text="AU" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Margin="18,4,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="AU MOD Launcher" FontSize="22" FontWeight="Bold" />
+                        <TextBlock x:Name="Subtitle" Style="{StaticResource Hint}" FontSize="13" Margin="0,2,0,0" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- 1. はじめ -->
+            <StackPanel x:Name="PageWelcome" Margin="36,150,36,28">
+                <TextBlock x:Name="WelcomeTitle" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8" />
+                <TextBlock x:Name="WelcomeText" Style="{StaticResource Hint}" FontSize="12.5" LineHeight="20" Margin="0,0,0,16" />
+                <Border Background="{StaticResource Card}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="2" Padding="12,8" Margin="0,0,0,16">
+                    <DockPanel>
+                        <TextBlock Text="&#xE8B7;" FontFamily="{StaticResource IconFont}" Foreground="{StaticResource Sub}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                        <StackPanel>
+                            <TextBlock Text="入れる場所" Style="{StaticResource Hint}" FontSize="11" />
+                            <TextBlock x:Name="DirText" FontSize="12" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <CheckBox x:Name="OptDesktop" Style="{StaticResource Switch}" Content="デスクトップにショートカットを作る" IsChecked="True" Margin="0,0,0,10" />
+                <CheckBox x:Name="OptOpen" Style="{StaticResource Switch}" Content="入れ終わったら開く" IsChecked="True" />
+            </StackPanel>
+
+            <!-- 2. 入れている -->
+            <StackPanel x:Name="PageWork" Margin="36,170,36,28" Visibility="Collapsed">
+                <TextBlock x:Name="WorkTitle" Text="入れています…" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,14" />
+                <ProgressBar x:Name="Bar" Height="4" Minimum="0" Maximum="1" Background="{StaticResource Card2}" Foreground="{StaticResource Accent}" BorderThickness="0" />
+                <TextBlock x:Name="WorkText" Style="{StaticResource Hint}" Margin="0,10,0,0" />
+            </StackPanel>
+
+            <!-- 3. 終わり -->
+            <StackPanel x:Name="PageDone" Margin="36,160,36,28" Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Border Width="30" Height="30" CornerRadius="2" Background="{StaticResource AccentSoft}" Margin="0,0,12,0">
+                        <TextBlock x:Name="DoneIcon" Text="&#xE73E;" FontFamily="{StaticResource IconFont}" Foreground="{StaticResource Accent}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock x:Name="DoneTitle" FontSize="19" FontWeight="Bold" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock x:Name="DoneText" Style="{StaticResource Hint}" FontSize="12.5" LineHeight="20" />
+            </StackPanel>
+
+            <!-- 下のボタン -->
+            <DockPanel VerticalAlignment="Bottom" Margin="36,0,36,26">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="BtnCancel" Content="やめる" Click="Close_Click" Margin="0,0,10,0" MinWidth="96" />
+                    <Button x:Name="BtnMain" Style="{StaticResource Primary}" Click="Main_Click" MinWidth="150">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="BtnMainIcon" Text="&#xE896;" FontFamily="{StaticResource IconFont}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <TextBlock x:Name="BtnMainText" Text="インストール" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <TextBlock x:Name="Footer" Style="{StaticResource Hint}" FontSize="11" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+            </DockPanel>
+        </Grid>
+    </Border>
+</Window>
