@@ -100,7 +100,7 @@ public sealed class ModVm : INotifyPropertyChanged
 
     public string RowSub => Installed
         ? (Profile.Tag ?? "版不明") + (HasUpdate ? $" → {Latest.Tag}" : "") + (Profile.LastPlayed is DateTime d ? $"  ·  {Ago(d)}" : "")
-        : (Latest != null ? Latest.Tag : Checking ? "調べています…" : "") + "  ·  " + Mod.KindLabel;
+        : (Latest != null ? Latest.Tag : Checking ? "調べています…" : LatestError != null ? "今は入れられません" : "") + "  ·  " + Mod.KindLabel;
 
     public string Tags => Mod.KindLabel + (Mod.Japanese && !Mod.Custom ? "  ·  日本製" : "") + (Favorite ? "  ·  ★ お気に入り" : "");
 

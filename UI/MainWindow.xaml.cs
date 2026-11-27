@@ -351,7 +351,9 @@ public partial class MainWindow : Window
             try
             {
                 v.Latest = await GitHub.Latest(v.Mod, force);
-                v.LatestError = v.Latest == null ? "リリースがありません" : null;
+                v.LatestError = v.Latest != null ? null
+                    : (await GitHub.Releases(v.Mod.Repo)).Count == 0 ? "GitHub にリリースがありません"
+                    : "GitHub のリリースに、入れられるファイル (zip / dll) がありません";
             }
             catch (Exception ex)
             {
